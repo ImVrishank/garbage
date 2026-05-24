@@ -1,55 +1,54 @@
 Directory structure:
-└── imvrishank-selflearning/
-    └── Self_Learning_Models-main/
+└── imvrishank-bot/
+    ├── README.md
+    ├── API_INTEGRATION_GUIDE.md
+    ├── deploy.sh
+    ├── Dockerfile_backend
+    ├── Dockerfile_frontend
+    ├── requirements.txt
+    ├── seed_history.py
+    ├── backend/
+    │   ├── __init__.py
+    │   ├── backup_db.py
+    │   ├── callback.py
+    │   ├── db.py
+    │   ├── graph.py
+    │   ├── llm.py
+    │   ├── main.py
+    │   ├── models.py
+    │   ├── prompts.py
+    │   ├── run_migrations_once.py
+    │   └── utils.py
+    └── frontend/
         ├── README.md
-        ├── API_INTEGRATION_GUIDE.md
-        ├── deploy.sh
-        ├── Dockerfile_backend
-        ├── Dockerfile_frontend
-        ├── requirements.txt
-        ├── seed_history.py
-        ├── backend/
-        │   ├── __init__.py
-        │   ├── backup_db.py
-        │   ├── callback.py
-        │   ├── db.py
-        │   ├── graph.py
-        │   ├── llm.py
-        │   ├── main.py
-        │   ├── models.py
-        │   ├── prompts.py
-        │   ├── run_migrations_once.py
-        │   └── utils.py
-        └── frontend/
-            ├── README.md
-            ├── eslint.config.js
-            ├── index.html
-            ├── package.json
-            ├── postcss.config.js
-            ├── tailwind.config.js
-            ├── tsconfig.app.json
-            ├── tsconfig.json
-            ├── tsconfig.node.json
-            ├── vite.config.ts
-            └── src/
-                ├── api.ts
-                ├── App.css
-                ├── App.tsx
-                ├── index.css
-                ├── main.tsx
-                ├── components/
-                │   ├── CallAnalysis.tsx
-                │   ├── ClientSelector.tsx
-                │   ├── Dashboard.tsx
-                │   ├── LearningHub.tsx
-                │   ├── Loader.tsx
-                │   ├── Login.tsx
-                │   └── TranscriptIngest.tsx
-                └── contexts/
-                    └── ClientContext.tsx
+        ├── eslint.config.js
+        ├── index.html
+        ├── package.json
+        ├── postcss.config.js
+        ├── tailwind.config.js
+        ├── tsconfig.app.json
+        ├── tsconfig.json
+        ├── tsconfig.node.json
+        ├── vite.config.ts
+        └── src/
+            ├── api.ts
+            ├── App.css
+            ├── App.tsx
+            ├── index.css
+            ├── main.tsx
+            ├── components/
+            │   ├── CallAnalysis.tsx
+            │   ├── ClientSelector.tsx
+            │   ├── Dashboard.tsx
+            │   ├── Loader.tsx
+            │   ├── Login.tsx
+            │   └── TranscriptIngest.tsx
+            └── contexts/
+                └── ClientContext.tsx
+
 
 ================================================
-FILE: Self_Learning_Models-main/README.md
+FILE: README.md
 ================================================
 # Voice AI Self-Learning System
 
@@ -457,7 +456,7 @@ For issues and questions:
 
 
 ================================================
-FILE: Self_Learning_Models-main/API_INTEGRATION_GUIDE.md
+FILE: API_INTEGRATION_GUIDE.md
 ================================================
 # Self-Learning System API Integration Guide
 
@@ -947,7 +946,7 @@ For issues or questions:
 
 
 ================================================
-FILE: Self_Learning_Models-main/deploy.sh
+FILE: deploy.sh
 ================================================
 #============================================================#
 #==============SYSTEM SETUP FOR DIFFERENT AMIs===============#
@@ -1069,7 +1068,7 @@ docker ps -a
 
 
 ================================================
-FILE: Self_Learning_Models-main/Dockerfile_backend
+FILE: Dockerfile_backend
 ================================================
 # Use lightweight Python image
 FROM public.ecr.aws/docker/library/python:3.11-slim
@@ -1105,7 +1104,7 @@ CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000", "--lo
 
 
 ================================================
-FILE: Self_Learning_Models-main/Dockerfile_frontend
+FILE: Dockerfile_frontend
 ================================================
 # Use Node.js LTS Alpine image
 FROM public.ecr.aws/docker/library/node:20-alpine
@@ -1133,7 +1132,7 @@ CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "3000"]
 
 
 ================================================
-FILE: Self_Learning_Models-main/requirements.txt
+FILE: requirements.txt
 ================================================
 fastapi>=0.104.0,<0.115.0
 uvicorn[standard]>=0.24.0,<0.32.0
@@ -1148,7 +1147,7 @@ pyjwt>=2.8.0,<3.0.0
 
 
 ================================================
-FILE: Self_Learning_Models-main/seed_history.py
+FILE: seed_history.py
 ================================================
 from datetime import datetime
 from backend.db import configs_collection
@@ -1190,7 +1189,7 @@ if __name__ == "__main__":
 
 
 ================================================
-FILE: Self_Learning_Models-main/backend/__init__.py
+FILE: backend/__init__.py
 ================================================
 # Backend package
 
@@ -1198,7 +1197,7 @@ FILE: Self_Learning_Models-main/backend/__init__.py
 
 
 ================================================
-FILE: Self_Learning_Models-main/backend/backup_db.py
+FILE: backend/backup_db.py
 ================================================
 #!/usr/bin/env python3
 """
@@ -1296,7 +1295,7 @@ if __name__ == "__main__":
 
 
 ================================================
-FILE: Self_Learning_Models-main/backend/callback.py
+FILE: backend/callback.py
 ================================================
 """
 Callback module for notifying the Exotel calling system when prompts are updated.
@@ -1380,7 +1379,7 @@ async def notify_prompt_update(
 
 
 ================================================
-FILE: Self_Learning_Models-main/backend/db.py
+FILE: backend/db.py
 ================================================
 import os
 from datetime import datetime
@@ -1606,7 +1605,7 @@ def init_db():
 
 
 ================================================
-FILE: Self_Learning_Models-main/backend/graph.py
+FILE: backend/graph.py
 ================================================
 import json
 import re
@@ -2280,7 +2279,7 @@ app_graph = workflow.compile()
 
 
 ================================================
-FILE: Self_Learning_Models-main/backend/llm.py
+FILE: backend/llm.py
 ================================================
 import os
 import httpx
@@ -2349,7 +2348,7 @@ async def generate(system_prompt: str, user_prompt: str, temperature: float = 0.
 
 
 ================================================
-FILE: Self_Learning_Models-main/backend/main.py
+FILE: backend/main.py
 ================================================
 from dotenv import load_dotenv
 import os
@@ -3485,7 +3484,7 @@ if __name__ == "__main__":
 
 
 ================================================
-FILE: Self_Learning_Models-main/backend/models.py
+FILE: backend/models.py
 ================================================
 from typing import List, Optional, Literal, Any
 from pydantic import BaseModel, Field, model_validator
@@ -3606,7 +3605,7 @@ class AdminQuestion(BaseModel):
 
 
 ================================================
-FILE: Self_Learning_Models-main/backend/prompts.py
+FILE: backend/prompts.py
 ================================================
 
 # Default call outcomes (used when no template-specific outcomes provided)
@@ -3754,7 +3753,7 @@ INSTRUCTIONS:
 
 
 ================================================
-FILE: Self_Learning_Models-main/backend/run_migrations_once.py
+FILE: backend/run_migrations_once.py
 ================================================
 #!/usr/bin/env python3
 """
@@ -3811,7 +3810,7 @@ if __name__ == "__main__":
 
 
 ================================================
-FILE: Self_Learning_Models-main/backend/utils.py
+FILE: backend/utils.py
 ================================================
 """
 Utility functions for the Self-Learning system.
@@ -3916,7 +3915,7 @@ def build_tenant_filter(org_id: str, template_id: str = None) -> dict:
 
 
 ================================================
-FILE: Self_Learning_Models-main/frontend/README.md
+FILE: frontend/README.md
 ================================================
 # React + TypeScript + Vite
 
@@ -3995,7 +3994,7 @@ export default defineConfig([
 
 
 ================================================
-FILE: Self_Learning_Models-main/frontend/eslint.config.js
+FILE: frontend/eslint.config.js
 ================================================
 import js from '@eslint/js'
 import globals from 'globals'
@@ -4024,7 +4023,7 @@ export default defineConfig([
 
 
 ================================================
-FILE: Self_Learning_Models-main/frontend/index.html
+FILE: frontend/index.html
 ================================================
 <!doctype html>
 <html lang="en">
@@ -4043,7 +4042,7 @@ FILE: Self_Learning_Models-main/frontend/index.html
 
 
 ================================================
-FILE: Self_Learning_Models-main/frontend/package.json
+FILE: frontend/package.json
 ================================================
 {
   "name": "frontend",
@@ -4090,7 +4089,7 @@ FILE: Self_Learning_Models-main/frontend/package.json
 
 
 ================================================
-FILE: Self_Learning_Models-main/frontend/postcss.config.js
+FILE: frontend/postcss.config.js
 ================================================
 export default {
     plugins: {
@@ -4102,7 +4101,7 @@ export default {
 
 
 ================================================
-FILE: Self_Learning_Models-main/frontend/tailwind.config.js
+FILE: frontend/tailwind.config.js
 ================================================
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -4118,7 +4117,7 @@ export default {
 
 
 ================================================
-FILE: Self_Learning_Models-main/frontend/tsconfig.app.json
+FILE: frontend/tsconfig.app.json
 ================================================
 {
   "compilerOptions": {
@@ -4152,7 +4151,7 @@ FILE: Self_Learning_Models-main/frontend/tsconfig.app.json
 
 
 ================================================
-FILE: Self_Learning_Models-main/frontend/tsconfig.json
+FILE: frontend/tsconfig.json
 ================================================
 {
   "files": [],
@@ -4165,7 +4164,7 @@ FILE: Self_Learning_Models-main/frontend/tsconfig.json
 
 
 ================================================
-FILE: Self_Learning_Models-main/frontend/tsconfig.node.json
+FILE: frontend/tsconfig.node.json
 ================================================
 {
   "compilerOptions": {
@@ -4197,7 +4196,7 @@ FILE: Self_Learning_Models-main/frontend/tsconfig.node.json
 
 
 ================================================
-FILE: Self_Learning_Models-main/frontend/vite.config.ts
+FILE: frontend/vite.config.ts
 ================================================
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
@@ -4233,7 +4232,7 @@ export default defineConfig({
 
 
 ================================================
-FILE: Self_Learning_Models-main/frontend/src/api.ts
+FILE: frontend/src/api.ts
 ================================================
 import axios from "axios";
 import type { AxiosInstance } from "axios";
@@ -4530,7 +4529,7 @@ export { apiClient, API_BASE_URL };
 
 
 ================================================
-FILE: Self_Learning_Models-main/frontend/src/App.css
+FILE: frontend/src/App.css
 ================================================
 #root {
   max-width: 1280px;
@@ -4579,7 +4578,7 @@ FILE: Self_Learning_Models-main/frontend/src/App.css
 
 
 ================================================
-FILE: Self_Learning_Models-main/frontend/src/App.tsx
+FILE: frontend/src/App.tsx
 ================================================
 import React, { useState, useEffect, createContext, useContext } from "react";
 import { createPortal } from "react-dom";
@@ -5237,7 +5236,7 @@ export default App;
 
 
 ================================================
-FILE: Self_Learning_Models-main/frontend/src/index.css
+FILE: frontend/src/index.css
 ================================================
 @import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -6691,7 +6690,7 @@ tbody tr:hover {
 
 
 ================================================
-FILE: Self_Learning_Models-main/frontend/src/main.tsx
+FILE: frontend/src/main.tsx
 ================================================
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -6707,7 +6706,7 @@ createRoot(document.getElementById('root')!).render(
 
 
 ================================================
-FILE: Self_Learning_Models-main/frontend/src/components/CallAnalysis.tsx
+FILE: frontend/src/components/CallAnalysis.tsx
 ================================================
 import React from "react";
 import {
@@ -7220,7 +7219,7 @@ export const CallAnalysis: React.FC<AnalyticsProps> = ({ data, onBack }) => {
 
 
 ================================================
-FILE: Self_Learning_Models-main/frontend/src/components/ClientSelector.tsx
+FILE: frontend/src/components/ClientSelector.tsx
 ================================================
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -7451,7 +7450,7 @@ export default ClientSelector;
 
 
 ================================================
-FILE: Self_Learning_Models-main/frontend/src/components/Dashboard.tsx
+FILE: frontend/src/components/Dashboard.tsx
 ================================================
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
@@ -7896,1719 +7895,7 @@ export const Dashboard: React.FC<{
 
 
 ================================================
-FILE: Self_Learning_Models-main/frontend/src/components/LearningHub.tsx
-================================================
-import React, { useState, useEffect } from "react";
-import { useClient } from "../contexts/ClientContext";
-import api from "../api";
-import type { Proposal, PreviewMerge } from "../api";
-import {
-  Brain,
-  Lightbulb,
-  FileText,
-  Check,
-  X,
-  RotateCcw,
-  AlertCircle,
-  CheckCircle,
-  Eye,
-  CheckSquare,
-  Square,
-  History,
-  HelpCircle,
-  Sparkles,
-  Target,
-  Ban,
-  ChevronDown,
-  ChevronUp,
-  Zap,
-  TrendingUp,
-  Clock,
-  Edit,
-  Save,
-  RefreshCw,
-  WifiOff,
-} from "lucide-react";
-import toast, { Toaster } from "react-hot-toast";
-import Loader from "./Loader";
-
-// Skeleton Components
-const CardSkeleton = () => (
-  <div className="surface-card p-6">
-    <div className="flex items-center gap-3 mb-4">
-      <div className="skeleton w-10 h-10 rounded-xl" />
-      <div className="flex-1">
-        <div className="skeleton h-5 w-32 mb-2" />
-        <div className="skeleton h-3 w-24" />
-      </div>
-    </div>
-    <div className="skeleton h-32 rounded-xl" />
-  </div>
-);
-
-const ProposalSkeleton = () => (
-  <div className="border border-[var(--border-light)] rounded-xl p-4">
-    <div className="flex items-start gap-3">
-      <div className="skeleton w-5 h-5 rounded" />
-      <div className="flex-1">
-        <div className="skeleton h-3 w-40 mb-3" />
-        <div className="skeleton h-4 w-24 mb-2" />
-        <div className="skeleton h-16 rounded-lg mb-3" />
-        <div className="skeleton h-4 w-24 mb-2" />
-        <div className="skeleton h-12 rounded-lg mb-4" />
-        <div className="flex gap-2">
-          <div className="skeleton h-9 flex-1 rounded-lg" />
-          <div className="skeleton h-9 flex-1 rounded-lg" />
-          <div className="skeleton h-9 flex-1 rounded-lg" />
-        </div>
-      </div>
-    </div>
-  </div>
-);
-
-export const LearningHub: React.FC = () => {
-  const { orgId, templateId } = useClient();
-  const [memory, setMemory] = useState<any[]>([]);
-  const [proposals, setProposals] = useState<Proposal[]>([]);
-  const [config, setConfig] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-  const [loadingAction, setLoadingAction] = useState<string | null>(null);
-  const [selectedProposals, setSelectedProposals] = useState<Set<string>>(
-    new Set()
-  );
-  // Track proposals approved in this session whose Exotel sync failed
-  const [failedSyncs, setFailedSyncs] = useState<Set<string>>(new Set());
-  const [previewData, setPreviewData] = useState<PreviewMerge | null>(null);
-  const [showPreviewModal, setShowPreviewModal] = useState(false);
-  const [editedMergedPrompt, setEditedMergedPrompt] = useState<string>("");
-  const [editedProposedChange, setEditedProposedChange] = useState<string>("");
-  const [isRegeneratingPreview, setIsRegeneratingPreview] = useState(false);
-  const [expandedSections, setExpandedSections] = useState<Set<string>>(
-    new Set(["prompt", "memory", "proposals"])
-  );
-  const [isEditingPrompt, setIsEditingPrompt] = useState(false);
-  const [editedPrompt, setEditedPrompt] = useState<string>("");
-  const [savingPrompt, setSavingPrompt] = useState(false);
-
-  // Reject modal state
-  const [rejectModalCallId, setRejectModalCallId] = useState<string | null>(null);
-  const [rejectionReason, setRejectionReason] = useState("");
-
-  const fetchData = async () => {
-    if (!orgId || !templateId) return;
-
-    try {
-      const [memRes, propRes, confRes] = await Promise.all([
-        api.getMemory(orgId, templateId),
-        api.getProposals(orgId, templateId),
-        api.getConfig(orgId, templateId),
-      ]);
-      setMemory(memRes);
-      setProposals(propRes);
-      setConfig(confRes);
-      if (confRes?.system_prompt) {
-        setEditedPrompt(confRes.system_prompt);
-      }
-    } catch (e) {
-      console.error("Error fetching data", e);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchData();
-  }, [orgId, templateId]);
-
-  const handleApprove = async (callId: string) => {
-    setLoadingAction(`approve-${callId}`);
-    try {
-      const result = await api.approveProposal(callId);
-      if (result?.exotel_synced === false) {
-        toast.error("Approved, but Exotel sync failed. You can retry from the approved proposals list.", { duration: 6000 });
-        setFailedSyncs((prev) => new Set(prev).add(callId));
-      } else {
-        toast.success("Proposal approved! System prompt updated.", { icon: "✓" });
-        setFailedSyncs((prev) => { const n = new Set(prev); n.delete(callId); return n; });
-      }
-      setSelectedProposals((prev) => {
-        const n = new Set(prev);
-        n.delete(callId);
-        return n;
-      });
-      fetchData();
-    } catch (e) {
-      toast.error("Failed to approve proposal. Please try again.");
-    } finally {
-      setLoadingAction(null);
-    }
-  };
-
-  const handleApproveWithCustomPrompt = async (
-    callId: string,
-    customPrompt: string
-  ) => {
-    setLoadingAction(`approve-${callId}`);
-    try {
-      const result = await api.approveProposalCustom(callId, customPrompt);
-      if (result?.exotel_synced === false) {
-        toast.error("Approved, but Exotel sync failed. You can retry from the approved proposals list.", { duration: 6000 });
-        setFailedSyncs((prev) => new Set(prev).add(callId));
-      } else {
-        toast.success("Proposal approved with your edits!", { icon: "✓" });
-        setFailedSyncs((prev) => { const n = new Set(prev); n.delete(callId); return n; });
-      }
-      setSelectedProposals((prev) => {
-        const n = new Set(prev);
-        n.delete(callId);
-        return n;
-      });
-      fetchData();
-    } catch (e) {
-      toast.error("Failed to approve proposal. Please try again.");
-    } finally {
-      setLoadingAction(null);
-    }
-  };
-
-  const openRejectModal = (callId: string) => {
-    setRejectModalCallId(callId);
-    setRejectionReason("");
-  };
-
-  const closeRejectModal = () => {
-    setRejectModalCallId(null);
-    setRejectionReason("");
-  };
-
-  const handleReject = async (callId: string, reason?: string) => {
-    setLoadingAction(`reject-${callId}`);
-    closeRejectModal();
-    try {
-      await api.rejectProposal(callId, reason?.trim() || undefined);
-      toast.success("Proposal rejected.");
-      setSelectedProposals((prev) => {
-        const n = new Set(prev);
-        n.delete(callId);
-        return n;
-      });
-      fetchData();
-    } catch (e) {
-      toast.error("Failed to reject proposal. Please try again.");
-    } finally {
-      setLoadingAction(null);
-    }
-  };
-
-  const handleRetrySync = async (callId: string) => {
-    setLoadingAction(`retry-sync-${callId}`);
-    try {
-      const result = await api.retrySyncProposal(callId);
-      if (result?.exotel_synced) {
-        toast.success("Exotel sync successful! Prompt is now live.", { icon: "✓" });
-        setFailedSyncs((prev) => { const n = new Set(prev); n.delete(callId); return n; });
-      } else {
-        toast.error("Sync failed again. Check the Exotel service and retry.");
-      }
-    } catch (e) {
-      toast.error("Retry sync request failed. Please try again.");
-    } finally {
-      setLoadingAction(null);
-    }
-  };
-
-  const handlePreview = async (callId: string) => {
-    setLoadingAction(`preview-${callId}`);
-    setShowPreviewModal(true); // Show modal immediately with loading state
-    setPreviewData(null); // Clear previous data
-    setEditedMergedPrompt(""); // Clear previous edits
-    setEditedProposedChange(""); // Clear previous edits
-    try {
-      const preview = await api.previewMerge(callId);
-      setPreviewData(preview);
-      setEditedMergedPrompt(preview.merged_prompt);
-      setEditedProposedChange(preview.proposed_change); // Initialize editable proposed change
-      toast.success("Preview generated successfully!", {
-        id: `preview-${callId}`,
-      });
-    } catch (e) {
-      console.error("Preview error:", e);
-      toast.error("Failed to generate preview. Please try again.", {
-        id: `preview-${callId}`,
-      });
-      setShowPreviewModal(false);
-    } finally {
-      setLoadingAction(null);
-    }
-  };
-
-  const toggleSelect = (callId: string) => {
-    setSelectedProposals((prev) => {
-      const next = new Set(prev);
-      if (next.has(callId)) {
-        next.delete(callId);
-      } else {
-        next.add(callId);
-      }
-      return next;
-    });
-  };
-
-  const selectAll = () => {
-    if (selectedProposals.size === proposals.length) {
-      setSelectedProposals(new Set());
-    } else {
-      setSelectedProposals(new Set(proposals.map((p) => p.call_id)));
-    }
-  };
-
-  const handleBatchAction = async (action: "approve" | "reject") => {
-    if (selectedProposals.size === 0) return;
-
-    setLoadingAction(`batch-${action}`);
-    try {
-      const result = await api.batchProposalAction(
-        Array.from(selectedProposals),
-        action
-      );
-      const successCount = result.success?.length || 0;
-      const failCount = result.failed?.length || 0;
-
-      if (successCount > 0) {
-        toast.success(`${successCount} proposal(s) ${action}d successfully!`);
-      }
-      if (failCount > 0) {
-        toast.error(`${failCount} proposal(s) failed to ${action}.`);
-      }
-
-      setSelectedProposals(new Set());
-      fetchData();
-    } catch (e) {
-      toast.error(`Failed to ${action} proposals.`);
-    } finally {
-      setLoadingAction(null);
-    }
-  };
-
-  const toggleSection = (section: string) => {
-    setExpandedSections((prev) => {
-      const next = new Set(prev);
-      if (next.has(section)) {
-        next.delete(section);
-      } else {
-        next.add(section);
-      }
-      return next;
-    });
-  };
-
-  const winningHooks = memory.filter((m) => m.type === "winning_hook");
-  const antiPatterns = memory.filter((m) => m.type === "anti_pattern");
-  const otherMemories = memory.filter(
-    (m) => m.type !== "winning_hook" && m.type !== "anti_pattern"
-  );
-
-  // Stats for hero section
-  const stats = [
-    {
-      label: "Pending",
-      value: proposals.length,
-      icon: Clock,
-      color: "var(--color-warning)",
-    },
-    {
-      label: "Learnings",
-      value: memory.length,
-      icon: Brain,
-      color: "var(--color-primary)",
-    },
-    {
-      label: "Patterns",
-      value: winningHooks.length + antiPatterns.length,
-      icon: TrendingUp,
-      color: "var(--color-success)",
-    },
-  ];
-
-  return (
-    <>
-      <Toaster
-        position="top-right"
-        toastOptions={{
-          style: {
-            background: "var(--bg-card)",
-            color: "var(--text-primary)",
-            border: "1px solid var(--border-default)",
-            borderRadius: "var(--radius-lg)",
-          },
-        }}
-      />
-
-      {/* Preview Modal */}
-      {showPreviewModal && (
-        <div
-          className="modal-backdrop"
-          onClick={(e) => {
-            // Only allow closing by clicking backdrop if preview data is loaded
-            if (e.target === e.currentTarget && previewData) {
-              setShowPreviewModal(false);
-              setPreviewData(null);
-              setEditedMergedPrompt("");
-              setEditedProposedChange("");
-            }
-          }}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="preview-modal-title"
-          style={{ pointerEvents: previewData ? "auto" : "auto" }}
-        >
-          <div className="modal-content max-w-4xl w-full animate-scale-in">
-            <div className="modal-header">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-gradient-primary flex items-center justify-center">
-                  <Eye className="w-4 h-4 text-white" />
-                </div>
-                <div>
-                  <h2
-                    id="preview-modal-title"
-                    className="text-base font-semibold"
-                    style={{ color: "var(--text-primary)" }}
-                  >
-                    Preview Merge
-                  </h2>
-                  <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-                    Review and edit before applying
-                  </p>
-                </div>
-              </div>
-              <button
-                onClick={() => {
-                  if (!previewData) {
-                    // Don't allow closing while loading
-                    return;
-                  }
-                  setShowPreviewModal(false);
-                  setPreviewData(null);
-                  setEditedMergedPrompt("");
-                  setEditedProposedChange("");
-                }}
-                className="btn btn-ghost p-1.5"
-                aria-label="Close modal"
-                disabled={!previewData}
-                style={{
-                  opacity: previewData ? 1 : 0.5,
-                  cursor: previewData ? "pointer" : "not-allowed",
-                }}
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="modal-body max-h-[65vh] space-y-3">
-              {/* Loading State */}
-              {!previewData && (
-                <div className="py-12">
-                  <Loader
-                    size="lg"
-                    text="Generating preview... This may take a few moments"
-                  />
-                </div>
-              )}
-
-              {previewData && (
-                <>
-                  {/* Proposed Change - Editable */}
-                  <div
-                    className="p-3 rounded-lg border"
-                    style={{
-                      background: "var(--color-warning-light)",
-                      borderColor: "hsla(38, 92%, 50%, 0.2)",
-                    }}
-                  >
-                    <div className="flex items-center justify-between mb-1.5">
-                      <h3
-                        className="font-medium text-xs flex items-center gap-1.5"
-                        style={{ color: "var(--text-primary)" }}
-                      >
-                        <Lightbulb
-                          className="w-3.5 h-3.5"
-                          style={{ color: "var(--color-warning)" }}
-                        />
-                        Proposed Change
-                        <span
-                          className="text-xs font-normal ml-1"
-                          style={{ color: "var(--text-muted)" }}
-                        >
-                          (editable)
-                        </span>
-                      </h3>
-                      {previewData &&
-                        editedProposedChange !==
-                          previewData.proposed_change && (
-                          <button
-                            onClick={async () => {
-                              setIsRegeneratingPreview(true);
-                              try {
-                                toast.loading(
-                                  "Regenerating preview with your changes...",
-                                  { id: "regenerate-preview" }
-                                );
-                                const newPreview = await api.previewMerge(
-                                  previewData.call_id,
-                                  editedProposedChange
-                                );
-                                setPreviewData(newPreview);
-                                setEditedMergedPrompt(newPreview.merged_prompt);
-                                setEditedProposedChange(
-                                  newPreview.proposed_change
-                                );
-                                toast.success("Preview regenerated!", {
-                                  id: "regenerate-preview",
-                                });
-                              } catch (e) {
-                                console.error("Regenerate error:", e);
-                                toast.error(
-                                  "Failed to regenerate preview. Please try again.",
-                                  { id: "regenerate-preview" }
-                                );
-                              } finally {
-                                setIsRegeneratingPreview(false);
-                              }
-                            }}
-                            disabled={isRegeneratingPreview}
-                            className="btn btn-ghost btn-sm text-xs"
-                          >
-                            {isRegeneratingPreview ? (
-                              <Loader size="sm" inline />
-                            ) : (
-                              <Sparkles className="w-3 h-3" />
-                            )}
-                            Regenerate Preview
-                          </button>
-                        )}
-                    </div>
-                    <textarea
-                      className="w-full p-2.5 rounded-lg text-xs font-mono whitespace-pre-wrap resize-none focus:outline-none focus:ring-2 focus:ring-[var(--color-warning)]/30 text-[var(--text-primary)] leading-relaxed bg-[var(--bg-surface)] border border-[var(--border-default)]"
-                      rows={3}
-                      value={editedProposedChange}
-                      onChange={(e) => setEditedProposedChange(e.target.value)}
-                      placeholder="Edit the proposed change..."
-                    />
-                    {previewData &&
-                      editedProposedChange !== previewData.proposed_change && (
-                        <div
-                          className="mt-1.5 text-xs flex items-center gap-1"
-                          style={{ color: "var(--color-info)" }}
-                        >
-                          <AlertCircle className="w-3 h-3" />
-                          <span>
-                            You have edited the proposed change. Click
-                            "Regenerate Preview" to see updated merge.
-                          </span>
-                        </div>
-                      )}
-                  </div>
-                </>
-              )}
-
-              {/* Side by Side Comparison */}
-              {previewData && (
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                  <div>
-                    <h3
-                      className="font-medium text-xs mb-1.5 flex items-center gap-1.5"
-                      style={{ color: "var(--text-secondary)" }}
-                    >
-                      <FileText className="w-3.5 h-3.5" />
-                      Current Prompt
-                    </h3>
-                    <div
-                      className="border rounded-lg p-3 text-xs font-mono whitespace-pre-wrap h-56 overflow-y-auto leading-relaxed"
-                      style={{
-                        background: "var(--bg-muted)",
-                        borderColor: "var(--border-default)",
-                        color: "var(--text-primary)",
-                      }}
-                    >
-                      {previewData.current_prompt}
-                    </div>
-                  </div>
-                  <div>
-                    <h3
-                      className="font-medium text-xs mb-1.5 flex items-center gap-1.5"
-                      style={{ color: "var(--color-success)" }}
-                    >
-                      <Sparkles className="w-3.5 h-3.5" />
-                      After Merge
-                      <span
-                        className="text-xs font-normal ml-1"
-                        style={{ color: "var(--text-muted)" }}
-                      >
-                        (editable)
-                      </span>
-                    </h3>
-                    <textarea
-                      className="w-full border rounded-lg p-3 text-xs font-mono whitespace-pre-wrap h-56 overflow-y-auto resize-none focus:outline-none focus:ring-2 leading-relaxed"
-                      style={
-                        {
-                          background: "var(--color-success-light)",
-                          borderColor: "hsla(152, 60%, 42%, 0.2)",
-                          color: "var(--text-primary)",
-                          "--tw-ring-color": "hsla(152, 60%, 42%, 0.3)",
-                        } as React.CSSProperties
-                      }
-                      value={editedMergedPrompt}
-                      onChange={(e) => setEditedMergedPrompt(e.target.value)}
-                      aria-label="Edited merged prompt"
-                    />
-                    {editedMergedPrompt !== previewData.merged_prompt && (
-                      <div
-                        className="mt-1.5 text-xs flex items-center gap-1"
-                        style={{ color: "var(--color-warning)" }}
-                      >
-                        <AlertCircle className="w-3 h-3" />
-                        <span>You have made manual edits</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {previewData && (
-              <div className="modal-footer">
-                <div className="flex-1">
-                  {(editedMergedPrompt !== previewData.merged_prompt ||
-                    editedProposedChange !== previewData.proposed_change) && (
-                    <button
-                      onClick={() => {
-                        setEditedMergedPrompt(previewData.merged_prompt);
-                        setEditedProposedChange(previewData.proposed_change);
-                      }}
-                      className="btn btn-ghost text-xs"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                      Reset to AI suggestion
-                    </button>
-                  )}
-                </div>
-                <div className="flex gap-2">
-                  <button
-                    onClick={() => {
-                      setShowPreviewModal(false);
-                      setPreviewData(null);
-                      setEditedMergedPrompt("");
-                      setEditedProposedChange("");
-                    }}
-                    className="btn btn-secondary btn-sm"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    onClick={async () => {
-                      setShowPreviewModal(false);
-                      if (
-                        editedMergedPrompt !== previewData.merged_prompt ||
-                        editedProposedChange !== previewData.proposed_change
-                      ) {
-                        handleApproveWithCustomPrompt(
-                          previewData.call_id,
-                          editedMergedPrompt
-                        );
-                      } else {
-                        handleApprove(previewData.call_id);
-                      }
-                      setPreviewData(null);
-                      setEditedMergedPrompt("");
-                      setEditedProposedChange("");
-                    }}
-                    className="btn btn-primary btn-sm"
-                    disabled={loadingAction !== null}
-                  >
-                    {loadingAction?.startsWith("approve-") ? (
-                      <Loader size="sm" inline />
-                    ) : (
-                      <Check className="w-3.5 h-3.5" />
-                    )}
-                    Approve & Apply
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Reject Modal */}
-      {rejectModalCallId && (
-        <div
-          className="modal-backdrop"
-          onClick={(e) => { if (e.target === e.currentTarget) closeRejectModal(); }}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="reject-modal-title"
-        >
-          <div className="modal-content max-w-md w-full animate-scale-in">
-            <div className="modal-header">
-              <div className="flex items-center gap-2.5">
-                <div
-                  className="w-8 h-8 rounded-lg flex items-center justify-center"
-                  style={{ background: "var(--color-error-light)" }}
-                >
-                  <X className="w-4 h-4" style={{ color: "var(--color-error)" }} />
-                </div>
-                <div>
-                  <h2
-                    id="reject-modal-title"
-                    className="text-base font-semibold"
-                    style={{ color: "var(--text-primary)" }}
-                  >
-                    Reject Proposal
-                  </h2>
-                  <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-                    Optionally tell the AI why — it will avoid re-suggesting this
-                  </p>
-                </div>
-              </div>
-              <button
-                onClick={closeRejectModal}
-                className="btn btn-ghost p-1.5"
-                aria-label="Close modal"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="modal-body space-y-3">
-              <div
-                className="p-3 rounded-lg border text-xs"
-                style={{
-                  background: "var(--bg-muted)",
-                  borderColor: "var(--border-default)",
-                  color: "var(--text-muted)",
-                }}
-              >
-                <span className="font-mono">{rejectModalCallId}</span>
-              </div>
-              <div>
-                <label
-                  htmlFor="rejection-reason"
-                  className="block text-xs font-medium mb-1.5"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  Rejection reason{" "}
-                  <span style={{ color: "var(--text-muted)" }}>(optional)</span>
-                </label>
-                <textarea
-                  id="rejection-reason"
-                  className="w-full p-2.5 rounded-lg text-xs border resize-none focus:outline-none focus:ring-2 focus:ring-[var(--color-error)]/30"
-                  style={{
-                    background: "var(--bg-surface)",
-                    borderColor: "var(--border-default)",
-                    color: "var(--text-primary)",
-                  }}
-                  rows={3}
-                  placeholder="e.g. We don't offer EMI, Discounts are not allowed, Already handled in prompt…"
-                  value={rejectionReason}
-                  onChange={(e) => setRejectionReason(e.target.value)}
-                  autoFocus
-                />
-                <p className="mt-1 text-xs" style={{ color: "var(--text-muted)" }}>
-                  The AI will include this reason in future prompts to avoid repeating the suggestion.
-                </p>
-              </div>
-            </div>
-
-            <div className="modal-footer">
-              <button
-                onClick={closeRejectModal}
-                className="btn btn-ghost btn-sm"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={() => handleReject(rejectModalCallId, rejectionReason)}
-                className="btn btn-sm"
-                style={{
-                  background: "var(--color-error)",
-                  color: "#fff",
-                  border: "none",
-                }}
-              >
-                <X className="w-3.5 h-3.5" />
-                Reject
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      <div className="space-y-5 animate-fade-in">
-        {/* Hero Section */}
-        <div className="surface-card p-5 bg-gradient-subtle overflow-hidden relative">
-          <div className="absolute top-0 right-0 w-48 h-48 bg-[var(--color-primary)] opacity-5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-
-          <div className="relative">
-            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-              <div className="max-w-2xl">
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="w-7 h-7 rounded-lg bg-gradient-primary flex items-center justify-center">
-                    <Brain className="w-3.5 h-3.5 text-white" />
-                  </div>
-                  <span className="text-xs font-semibold text-[var(--color-primary)] uppercase tracking-wider">
-                    Self-Learning System
-                  </span>
-                </div>
-                <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)] mb-1.5">
-                  Learning Hub
-                </h2>
-                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                  Your AI continuously learns from every conversation. Review
-                  proposed optimizations, manage knowledge gaps, and evolve your
-                  system prompt to improve performance over time.
-                </p>
-              </div>
-
-              {/* Quick Stats */}
-              <div className="flex gap-3 sm:gap-4">
-                {stats.map((stat, index) => (
-                  <div
-                    key={stat.label}
-                    className="text-center animate-fade-in-up"
-                    style={{ animationDelay: `${index * 0.1}s` }}
-                  >
-                    <div
-                      className="w-10 h-10 rounded-lg flex items-center justify-center mx-auto mb-1.5"
-                      style={{ background: `${stat.color}15` }}
-                    >
-                      <stat.icon
-                        className="w-4 h-4"
-                        style={{ color: stat.color }}
-                      />
-                    </div>
-                    <p className="text-lg font-bold text-[var(--text-primary)]">
-                      {stat.value}
-                    </p>
-                    <p className="text-xs text-[var(--text-muted)]">
-                      {stat.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {loading ? (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="space-y-6">
-              <CardSkeleton />
-              <CardSkeleton />
-            </div>
-            <div className="space-y-6">
-              <div className="surface-card p-6">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="skeleton w-10 h-10 rounded-xl" />
-                  <div className="skeleton h-5 w-40" />
-                </div>
-                <div className="space-y-4">
-                  <ProposalSkeleton />
-                  <ProposalSkeleton />
-                </div>
-              </div>
-            </div>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {/* Column 1: Active Configuration & Global Memory */}
-            <div className="space-y-4">
-              {/* Active System Prompt */}
-              <section className="surface-card overflow-hidden">
-                <button
-                  onClick={() => toggleSection("prompt")}
-                  className="w-full px-6 py-5 flex items-center justify-between hover:bg-(--bg-muted) transition-colors"
-                  aria-expanded={expandedSections.has("prompt")}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-gradient-primary flex items-center justify-center shadow-sm">
-                      <FileText className="w-4 h-4 text-white" />
-                    </div>
-                    <div className="text-left">
-                      <h2 className="section-title">Active System Prompt</h2>
-                      <p className="section-subtitle">
-                        Version:{" "}
-                        {config?.version?.split("T")[0] || "Loading..."}
-                      </p>
-                    </div>
-                  </div>
-                  {expandedSections.has("prompt") ? (
-                    <ChevronUp className="w-4 h-4 text-[var(--text-muted)]" />
-                  ) : (
-                    <ChevronDown className="w-4 h-4 text-[var(--text-muted)]" />
-                  )}
-                </button>
-                {expandedSections.has("prompt") && (
-                  <div className="px-4 pb-4 animate-fade-in">
-                    <div className="flex items-center justify-between mb-2">
-                      {!isEditingPrompt ? (
-                        <button
-                          onClick={() => {
-                            setIsEditingPrompt(true);
-                            setEditedPrompt(config?.system_prompt || "");
-                          }}
-                          className="btn btn-secondary btn-sm"
-                        >
-                          <Edit className="w-3.5 h-3.5 mr-1.5" />
-                          Edit Prompt
-                        </button>
-                      ) : (
-                        <div className="flex gap-2">
-                          <button
-                            onClick={async () => {
-                              if (!orgId || !templateId) return;
-                              setSavingPrompt(true);
-                              try {
-                                await api.updateConfig(orgId, templateId, editedPrompt);
-                                toast.success(
-                                  "System prompt updated successfully!"
-                                );
-                                setIsEditingPrompt(false);
-                                fetchData();
-                              } catch (e) {
-                                toast.error(
-                                  "Failed to update prompt. Please try again."
-                                );
-                              } finally {
-                                setSavingPrompt(false);
-                              }
-                            }}
-                            disabled={savingPrompt}
-                            className="btn btn-primary btn-sm"
-                          >
-                            {savingPrompt ? (
-                              <>
-                                <Loader size="sm" inline />
-                                <span className="ml-1.5">Saving...</span>
-                              </>
-                            ) : (
-                              <>
-                                <Save className="w-3.5 h-3.5 mr-1.5" />
-                                Save
-                              </>
-                            )}
-                          </button>
-                          <button
-                            onClick={() => {
-                              setIsEditingPrompt(false);
-                              setEditedPrompt(config?.system_prompt || "");
-                            }}
-                            disabled={savingPrompt}
-                            className="btn btn-ghost btn-sm"
-                          >
-                            Cancel
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                    {isEditingPrompt ? (
-                      <textarea
-                        value={editedPrompt}
-                        onChange={(e) => setEditedPrompt(e.target.value)}
-                        className="w-full h-64 p-3 rounded-lg text-xs font-mono border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)] resize-none focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] leading-relaxed"
-                        placeholder="Enter system prompt..."
-                      />
-                    ) : (
-                      <div className="bg-[var(--bg-muted)] p-3 rounded-lg text-xs font-mono whitespace-pre-wrap max-h-64 overflow-y-auto border border-[var(--border-light)] text-[var(--text-primary)] leading-relaxed">
-                        {config?.system_prompt || "No prompt configured"}
-                      </div>
-                    )}
-                  </div>
-                )}
-              </section>
-
-              {/* Global Memory Bank */}
-              <section className="surface-card overflow-hidden">
-                <button
-                  onClick={() => toggleSection("memory")}
-                  className="w-full px-6 py-5 flex items-center justify-between hover:bg-[var(--bg-muted)] transition-colors"
-                  aria-expanded={expandedSections.has("memory")}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <div
-                      className="w-8 h-8 rounded-lg flex items-center justify-center shadow-sm"
-                      style={{ background: "var(--color-secondary-light)" }}
-                    >
-                      <Brain
-                        className="w-4 h-4"
-                        style={{ color: "var(--color-secondary)" }}
-                      />
-                    </div>
-                    <div className="text-left">
-                      <h2 className="section-title">Global Memory Bank</h2>
-                      <p className="section-subtitle">
-                        {memory.length} learning{memory.length !== 1 ? "s" : ""}{" "}
-                        stored
-                      </p>
-                    </div>
-                  </div>
-                  {expandedSections.has("memory") ? (
-                    <ChevronUp className="w-4 h-4 text-[var(--text-muted)]" />
-                  ) : (
-                    <ChevronDown className="w-4 h-4 text-[var(--text-muted)]" />
-                  )}
-                </button>
-                {expandedSections.has("memory") && (
-                  <div className="px-4 pb-4 animate-fade-in">
-                    {memory.length === 0 ? (
-                      <div className="empty-state py-6">
-                        <div className="empty-state-icon">
-                          <Sparkles className="w-6 h-6" />
-                        </div>
-                        <h3 className="empty-state-title text-sm">
-                          No memories yet
-                        </h3>
-                        <p className="empty-state-description text-xs">
-                          The AI will learn patterns and strategies from call
-                          analyses
-                        </p>
-                      </div>
-                    ) : (
-                      <div className="space-y-3 max-h-64 overflow-y-auto">
-                        {/* Winning Hooks */}
-                        {winningHooks.length > 0 && (
-                          <div>
-                            <div className="flex items-center gap-1.5 mb-1.5">
-                              <Target className="w-3.5 h-3.5 text-[var(--color-success)]" />
-                              <h3 className="text-xs font-semibold text-[var(--color-success)]">
-                                Winning Hooks
-                                <span className="text-xs font-normal text-[var(--text-muted)] ml-1.5">
-                                  ({winningHooks.length})
-                                </span>
-                              </h3>
-                            </div>
-                            <ul className="space-y-1.5">
-                              {winningHooks.map((mem, i) => (
-                                <li
-                                  key={`win-${i}`}
-                                  className="p-2.5 rounded-lg text-xs flex items-start gap-2 border"
-                                  style={{
-                                    background: "var(--color-success-light)",
-                                    borderColor: "hsla(152, 60%, 42%, 0.15)",
-                                  }}
-                                >
-                                  <Check className="w-3.5 h-3.5 text-[var(--color-success)] mt-0.5 flex-shrink-0" />
-                                  <span className="text-[var(--text-primary)] leading-relaxed">
-                                    {mem.content}
-                                  </span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-
-                        {/* Anti-Patterns */}
-                        {antiPatterns.length > 0 && (
-                          <div>
-                            <div className="flex items-center gap-1.5 mb-1.5">
-                              <Ban className="w-3.5 h-3.5 text-[var(--color-error)]" />
-                              <h3 className="text-xs font-semibold text-[var(--color-error)]">
-                                Anti-Patterns
-                                <span className="text-xs font-normal text-[var(--text-muted)] ml-1.5">
-                                  ({antiPatterns.length})
-                                </span>
-                              </h3>
-                            </div>
-                            <ul className="space-y-1.5">
-                              {antiPatterns.map((mem, i) => (
-                                <li
-                                  key={`anti-${i}`}
-                                  className="p-2.5 rounded-lg text-xs flex items-start gap-2 border"
-                                  style={{
-                                    background: "var(--color-error-light)",
-                                    borderColor: "hsla(0, 72%, 55%, 0.15)",
-                                  }}
-                                >
-                                  <X className="w-3.5 h-3.5 text-[var(--color-error)] mt-0.5 flex-shrink-0" />
-                                  <span className="text-[var(--text-primary)] leading-relaxed">
-                                    {mem.content}
-                                  </span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-
-                        {/* Other Learnings */}
-                        {otherMemories.length > 0 && (
-                          <div>
-                            <div className="flex items-center gap-1.5 mb-1.5">
-                              <Zap className="w-3.5 h-3.5 text-[var(--color-primary)]" />
-                              <h3 className="text-xs font-semibold text-[var(--color-primary)]">
-                                Other Learnings
-                                <span className="text-xs font-normal text-[var(--text-muted)] ml-1.5">
-                                  ({otherMemories.length})
-                                </span>
-                              </h3>
-                            </div>
-                            <ul className="space-y-1.5">
-                              {otherMemories.map((mem, i) => (
-                                <li
-                                  key={`other-${i}`}
-                                  className="p-2.5 rounded-lg text-xs border"
-                                  style={{
-                                    background: "var(--color-primary-light)",
-                                    borderColor: "hsla(220, 70%, 50%, 0.15)",
-                                  }}
-                                >
-                                  <span className="text-xs font-semibold uppercase text-[var(--color-primary)] block mb-0.5">
-                                    {mem.type}
-                                  </span>
-                                  <span className="text-[var(--text-primary)] leading-relaxed">
-                                    {mem.content}
-                                  </span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                )}
-              </section>
-            </div>
-
-            {/* Column 2: Review Queue & Questions */}
-            <div className="space-y-4">
-              {/* Proposals Section */}
-              <section className="surface-card overflow-hidden">
-                <div className="p-4 border-b border-[var(--border-light)]">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      <div
-                        className="w-8 h-8 rounded-lg flex items-center justify-center shadow-sm"
-                        style={{ background: "var(--color-warning-light)" }}
-                      >
-                        <Lightbulb
-                          className="w-4 h-4"
-                          style={{ color: "var(--color-warning)" }}
-                        />
-                      </div>
-                      <div>
-                        <h2 className="section-title">
-                          Proposed Optimizations
-                        </h2>
-                        <p className="section-subtitle">
-                          {proposals.length} pending review
-                        </p>
-                      </div>
-                    </div>
-                    {proposals.length > 1 && (
-                      <button
-                        onClick={selectAll}
-                        className="btn btn-ghost text-xs"
-                      >
-                        {selectedProposals.size === proposals.length ? (
-                          <>
-                            <CheckSquare className="w-3.5 h-3.5" />
-                            <span className="hidden sm:inline">Deselect</span>
-                          </>
-                        ) : (
-                          <>
-                            <Square className="w-3.5 h-3.5" />
-                            <span className="hidden sm:inline">Select All</span>
-                          </>
-                        )}
-                      </button>
-                    )}
-                  </div>
-
-                  {/* Batch Actions */}
-                  {selectedProposals.size > 0 && (
-                    <div className="mt-3 flex items-center gap-2.5 p-2.5 bg-[var(--bg-muted)] rounded-lg border border-[var(--border-default)] animate-fade-in">
-                      <span className="text-xs font-medium text-[var(--text-primary)]">
-                        {selectedProposals.size} selected
-                      </span>
-                      <div className="flex gap-2 ml-auto">
-                        <button
-                          onClick={() => handleBatchAction("approve")}
-                          disabled={loadingAction !== null}
-                          className="btn btn-primary btn-sm"
-                        >
-                          {loadingAction === "batch-approve" ? (
-                            <Loader size="sm" inline />
-                          ) : (
-                            <Check className="w-3 h-3" />
-                          )}
-                          Approve
-                        </button>
-                        <button
-                          onClick={() => handleBatchAction("reject")}
-                          disabled={loadingAction !== null}
-                          className="btn btn-secondary btn-sm"
-                        >
-                          {loadingAction === "batch-reject" ? (
-                            <Loader size="sm" inline />
-                          ) : (
-                            <X className="w-3 h-3" />
-                          )}
-                          Reject
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Sync Failure Alerts */}
-                {failedSyncs.size > 0 && (
-                  <div className="mx-4 mt-3 mb-0">
-                    <div
-                      className="rounded-lg border p-3"
-                      style={{
-                        background: "var(--color-error-light)",
-                        borderColor: "hsla(0, 72%, 55%, 0.25)",
-                      }}
-                    >
-                      <div className="flex items-center gap-2 mb-2">
-                        <WifiOff className="w-3.5 h-3.5 flex-shrink-0" style={{ color: "var(--color-error)" }} />
-                        <span className="text-xs font-semibold" style={{ color: "var(--color-error)" }}>
-                          Exotel Sync Failed ({failedSyncs.size})
-                        </span>
-                      </div>
-                      <p className="text-xs mb-2.5" style={{ color: "var(--text-secondary)" }}>
-                        The prompt was approved but could not be pushed to Exotel. Retry below or check the Exotel service.
-                      </p>
-                      <div className="flex flex-col gap-1.5">
-                        {Array.from(failedSyncs).map((callId) => (
-                          <div key={callId} className="flex items-center justify-between gap-2">
-                            <span className="text-xs font-mono truncate" style={{ color: "var(--text-muted)" }}>
-                              {callId}
-                            </span>
-                            <button
-                              onClick={() => handleRetrySync(callId)}
-                              disabled={loadingAction !== null}
-                              className="btn btn-sm flex-shrink-0"
-                              style={{
-                                background: "var(--color-error)",
-                                color: "#fff",
-                                border: "none",
-                                fontSize: "0.7rem",
-                                padding: "0.25rem 0.6rem",
-                              }}
-                            >
-                              {loadingAction === `retry-sync-${callId}` ? (
-                                <Loader size="sm" inline />
-                              ) : (
-                                <RefreshCw className="w-3 h-3" />
-                              )}
-                              Retry Sync
-                            </button>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                <div className="p-4">
-                  <div className="space-y-3 max-h-120 overflow-y-auto">
-                    {proposals.length === 0 ? (
-                      <div className="empty-state py-6">
-                        <div className="empty-state-icon">
-                          <CheckCircle className="w-6 h-6" />
-                        </div>
-                        <h3 className="empty-state-title text-sm">
-                          All caught up!
-                        </h3>
-                        <p className="empty-state-description text-xs">
-                          No pending proposals. Your system is running
-                          optimally.
-                        </p>
-                      </div>
-                    ) : (
-                      proposals.map((prop, index) => (
-                        <div
-                          key={prop.call_id}
-                          className={`border rounded-lg p-3 transition-all duration-200 animate-fade-in-up ${
-                            selectedProposals.has(prop.call_id)
-                              ? "bg-[var(--color-primary-light)] border-[var(--color-primary)]/30 shadow-sm"
-                              : "bg-[var(--bg-surface)] border-[var(--border-default)] hover:border-[var(--border-strong)]"
-                          }`}
-                          style={{ animationDelay: `${index * 0.05}s` }}
-                        >
-                          <div className="flex items-start gap-2.5">
-                            <button
-                              onClick={() => toggleSelect(prop.call_id)}
-                              className="mt-0.5 p-0.5 rounded hover:bg-[var(--bg-muted)] transition-colors"
-                              aria-label={
-                                selectedProposals.has(prop.call_id)
-                                  ? "Deselect proposal"
-                                  : "Select proposal"
-                              }
-                            >
-                              {selectedProposals.has(prop.call_id) ? (
-                                <CheckSquare className="w-4 h-4 text-[var(--color-primary)]" />
-                              ) : (
-                                <Square className="w-4 h-4 text-[var(--text-muted)]" />
-                              )}
-                            </button>
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center justify-between gap-2 mb-2">
-                                <span className="text-xs text-[var(--text-muted)] font-mono truncate">
-                                  {prop.call_id}
-                                </span>
-                                {prop.trigger_reason && (
-                                  <span className="badge badge-warning text-xs flex-shrink-0">
-                                    {prop.trigger_reason}
-                                  </span>
-                                )}
-                              </div>
-
-                              <div className="mb-2">
-                                <h3 className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-1">
-                                  Reasoning
-                                </h3>
-                                <p className="text-xs text-[var(--text-primary)] leading-relaxed">
-                                  {prop.reasoning}
-                                </p>
-                              </div>
-
-                              <div className="mb-3">
-                                <h3 className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-1">
-                                  Proposed Change
-                                </h3>
-                                <div className="bg-[var(--bg-muted)] p-2.5 rounded-lg text-xs font-mono text-[var(--color-success)] border border-[var(--border-light)] leading-relaxed">
-                                  {prop.proposed_diff}
-                                </div>
-                              </div>
-
-                              <div className="flex flex-wrap gap-1.5">
-                                <button
-                                  onClick={() => handlePreview(prop.call_id)}
-                                  disabled={loadingAction !== null}
-                                  className="btn btn-secondary btn-sm flex-1 min-w-[70px]"
-                                >
-                                  {loadingAction ===
-                                  `preview-${prop.call_id}` ? (
-                                    <Loader size="sm" inline />
-                                  ) : (
-                                    <Eye className="w-3.5 h-3.5" />
-                                  )}
-                                  Preview
-                                </button>
-                                <button
-                                  onClick={() => handleApprove(prop.call_id)}
-                                  disabled={loadingAction !== null}
-                                  className="btn btn-success btn-sm flex-1 min-w-[70px]"
-                                >
-                                  {loadingAction ===
-                                  `approve-${prop.call_id}` ? (
-                                    <Loader size="sm" inline />
-                                  ) : (
-                                    <Check className="w-3.5 h-3.5" />
-                                  )}
-                                  Approve
-                                </button>
-                                <button
-                                  onClick={() => openRejectModal(prop.call_id)}
-                                  disabled={loadingAction !== null}
-                                  className="btn btn-ghost btn-sm flex-1 min-w-[70px] border border-[var(--border-default)]"
-                                >
-                                  {loadingAction ===
-                                  `reject-${prop.call_id}` ? (
-                                    <Loader size="sm" inline />
-                                  ) : (
-                                    <X className="w-3.5 h-3.5" />
-                                  )}
-                                  Reject
-                                </button>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      ))
-                    )}
-                  </div>
-                </div>
-              </section>
-
-              {/* Questions Section */}
-              <section className="surface-card overflow-hidden">
-                <div className="p-4 border-b border-[var(--border-light)]">
-                  <div className="flex items-center gap-2.5">
-                    <div
-                      className="w-8 h-8 rounded-lg flex items-center justify-center shadow-sm"
-                      style={{ background: "var(--color-info-light)" }}
-                    >
-                      <HelpCircle
-                        className="w-4 h-4"
-                        style={{ color: "var(--color-info)" }}
-                      />
-                    </div>
-                    <div>
-                      <h2 className="section-title">Knowledge Gaps</h2>
-                      <p className="section-subtitle">
-                        Help the AI learn by answering questions
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="p-4">
-                  <QuestionsPanel />
-                </div>
-              </section>
-            </div>
-          </div>
-        )}
-
-        {/* Audit Log Section */}
-        <section className="surface-card overflow-hidden">
-          <button
-            onClick={() => toggleSection("history")}
-            className="w-full p-4 flex items-center justify-between hover:bg-[var(--bg-muted)] transition-colors"
-            aria-expanded={expandedSections.has("history")}
-          >
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[var(--bg-muted)] flex items-center justify-center">
-                <History className="w-4 h-4 text-[var(--text-secondary)]" />
-              </div>
-              <div className="text-left">
-                <h2 className="section-title">System Evolution</h2>
-                <p className="section-subtitle">
-                  Audit log of all prompt changes
-                </p>
-              </div>
-            </div>
-            {expandedSections.has("history") ? (
-              <ChevronUp className="w-4 h-4 text-[var(--text-muted)]" />
-            ) : (
-              <ChevronDown className="w-4 h-4 text-[var(--text-muted)]" />
-            )}
-          </button>
-          {expandedSections.has("history") && (
-            <div className="px-4 pb-4 animate-fade-in">
-              <HistoryPanel />
-            </div>
-          )}
-        </section>
-      </div>
-    </>
-  );
-};
-
-// History Panel Component
-const HistoryPanel: React.FC = () => {
-  const { orgId, templateId } = useClient();
-  const [history, setHistory] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [expanded, setExpanded] = useState<string | null>(null);
-  const [loadingRollback, setLoadingRollback] = useState<string | null>(null);
-
-  const fetchHistory = async () => {
-    if (!orgId || !templateId) return;
-    try {
-      const data = await api.getConfigHistory(orgId, templateId);
-      setHistory(data);
-    } catch (e) {
-      console.error("Failed to fetch history", e);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchHistory();
-  }, [orgId, templateId]);
-
-  const handleRollback = async (version: string) => {
-    if (!orgId || !templateId) return;
-    setLoadingRollback(version);
-    try {
-      await api.rollbackConfig(version, orgId, templateId);
-      toast.success("Rolled back successfully!");
-      fetchHistory();
-    } catch (e) {
-      toast.error("Failed to rollback. Please try again.");
-    } finally {
-      setLoadingRollback(null);
-    }
-  };
-
-  const getSourceBadge = (sourceType?: string) => {
-    switch (sourceType) {
-      case "proposal":
-        return "badge-warning";
-      case "admin_qa":
-        return "badge-info";
-      case "manual":
-        return "badge-neutral";
-      default:
-        return "badge-neutral";
-    }
-  };
-
-  if (loading) {
-    return (
-      <div className="space-y-2">
-        {[1, 2, 3].map((i) => (
-          <div
-            key={i}
-            className="flex items-center gap-3 p-2.5 rounded-lg bg-[var(--bg-muted)]"
-          >
-            <div className="skeleton h-3 w-20" />
-            <div className="skeleton h-3 flex-1" />
-            <div className="skeleton h-5 w-14 rounded-full" />
-            <div className="skeleton h-3 w-24" />
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  if (history.length === 0) {
-    return (
-      <div className="empty-state py-6">
-        <div className="empty-state-icon">
-          <History className="w-6 h-6" />
-        </div>
-        <h3 className="empty-state-title text-sm">No history yet</h3>
-        <p className="empty-state-description text-xs">
-          System changes will appear here as the AI learns
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-left text-xs">
-        <thead>
-          <tr className="border-b border-[var(--border-light)]">
-            <th className="py-2 px-3 font-semibold text-[var(--text-secondary)] text-xs uppercase tracking-wider">
-              Version
-            </th>
-            <th className="py-2 px-3 font-semibold text-[var(--text-secondary)] text-xs uppercase tracking-wider">
-              Description
-            </th>
-            <th className="py-2 px-3 font-semibold text-[var(--text-secondary)] text-xs uppercase tracking-wider">
-              Source
-            </th>
-            <th className="py-2 px-3 font-semibold text-[var(--text-secondary)] text-xs uppercase tracking-wider">
-              Date
-            </th>
-            <th className="py-2 px-3 font-semibold text-[var(--text-secondary)] text-xs uppercase tracking-wider text-right">
-              Actions
-            </th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-[var(--border-light)]">
-          {history.map((ver, i) => (
-            <React.Fragment key={ver.version || i}>
-              <tr className="hover:bg-[var(--bg-muted)] transition-colors">
-                <td className="py-2.5 px-3 font-mono text-[var(--text-muted)] text-xs">
-                  {(ver.version || "unknown").split("T")[0]}
-                </td>
-                <td className="py-2.5 px-3 text-[var(--text-primary)] max-w-xs truncate text-xs">
-                  {ver.change_description || "Manual Update"}
-                </td>
-                <td className="py-2.5 px-3">
-                  <span
-                    className={`badge ${getSourceBadge(
-                      ver.source_type
-                    )} text-xs`}
-                  >
-                    {ver.source_type || "manual"}
-                  </span>
-                </td>
-                <td className="py-2.5 px-3 text-[var(--text-muted)] text-xs">
-                  {ver.created_at
-                    ? new Date(ver.created_at).toLocaleDateString()
-                    : "-"}
-                </td>
-                <td className="py-2.5 px-3 text-right">
-                  <div className="flex items-center justify-end gap-1.5">
-                    <button
-                      onClick={() =>
-                        setExpanded(
-                          expanded === ver.version ? null : ver.version
-                        )
-                      }
-                      className="btn btn-ghost btn-sm text-xs"
-                    >
-                      {expanded === ver.version ? "Hide" : "View"}
-                    </button>
-                    {i !== 0 && (
-                      <button
-                        onClick={() => handleRollback(ver.version)}
-                        disabled={loadingRollback !== null}
-                        className="btn btn-ghost btn-sm text-xs text-[var(--color-warning)]"
-                      >
-                        {loadingRollback === ver.version ? (
-                          <Loader size="sm" inline />
-                        ) : (
-                          <RotateCcw className="w-3 h-3" />
-                        )}
-                        Rollback
-                      </button>
-                    )}
-                  </div>
-                </td>
-              </tr>
-              {expanded === ver.version && (
-                <tr>
-                  <td colSpan={5} className="p-3 bg-[var(--bg-muted)]">
-                    <div className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-lg p-3 font-mono text-xs whitespace-pre-wrap max-h-56 overflow-y-auto text-[var(--text-primary)] animate-fade-in leading-relaxed">
-                      {ver.system_prompt}
-                    </div>
-                  </td>
-                </tr>
-              )}
-            </React.Fragment>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-};
-
-// Questions Panel Component
-const QuestionsPanel: React.FC = () => {
-  const { orgId, templateId } = useClient();
-  const [questions, setQuestions] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [answers, setAnswers] = useState<{ [key: string]: string }>({});
-  const [loadingSubmit, setLoadingSubmit] = useState<string | null>(null);
-
-  const fetchQuestions = async () => {
-    if (!orgId || !templateId) return;
-    try {
-      const data = await api.getAdminQuestions(orgId, templateId);
-      setQuestions(data);
-    } catch (e) {
-      console.error("Failed to fetch questions", e);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchQuestions();
-  }, [orgId, templateId]);
-
-  const handleSubmit = async (qId: string) => {
-    if (!answers[qId]?.trim()) {
-      toast.error("Please provide an answer before submitting.");
-      return;
-    }
-    setLoadingSubmit(qId);
-    try {
-      await api.answerQuestion(qId, answers[qId], orgId, templateId);
-      toast.success("Knowledge integrated into system!", { icon: "🧠" });
-      setAnswers((prev) => {
-        const n = { ...prev };
-        delete n[qId];
-        return n;
-      });
-      fetchQuestions();
-    } catch (e) {
-      toast.error("Failed to submit answer. Please try again.");
-    } finally {
-      setLoadingSubmit(null);
-    }
-  };
-
-  if (loading) {
-    return (
-      <div className="space-y-3">
-        {[1, 2].map((i) => (
-          <div
-            key={i}
-            className="p-3 rounded-lg border border-[var(--border-light)]"
-          >
-            <div className="skeleton h-4 w-3/4 mb-2" />
-            <div className="skeleton h-3 w-full mb-3" />
-            <div className="skeleton h-16 rounded-lg mb-2" />
-            <div className="skeleton h-8 rounded-lg" />
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  if (questions.length === 0) {
-    return (
-      <div className="empty-state py-6">
-        <div className="empty-state-icon">
-          <CheckCircle className="w-6 h-6" />
-        </div>
-        <h3 className="empty-state-title text-sm">No questions</h3>
-        <p className="empty-state-description text-xs">
-          All knowledge gaps have been filled. Great job!
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="space-y-3 max-h-72 overflow-y-auto">
-      {questions.map((q, index) => (
-        <div
-          key={q.question_id}
-          className="border p-3 rounded-lg animate-fade-in-up"
-          style={{
-            background: "var(--color-info-light)",
-            borderColor: "hsla(200, 80%, 50%, 0.2)",
-            animationDelay: `${index * 0.05}s`,
-          }}
-        >
-          <div className="flex items-start gap-2 mb-2">
-            <HelpCircle className="w-4 h-4 text-[var(--color-info)] flex-shrink-0 mt-0.5" />
-            <div>
-              <h5 className="font-medium text-xs text-[var(--text-primary)] leading-snug">
-                {q.question}
-              </h5>
-              <p className="text-xs text-[var(--text-muted)] mt-1 italic line-clamp-2">
-                Context: "{q.context}"
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <textarea
-              className="w-full p-2.5 border border-[var(--border-default)] rounded-lg text-xs resize-none bg-[var(--bg-surface)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30 focus:border-[var(--color-primary)]"
-              rows={2}
-              placeholder="Type your answer here... Be specific so the AI can learn effectively."
-              value={answers[q.question_id] || ""}
-              onChange={(e) =>
-                setAnswers({ ...answers, [q.question_id]: e.target.value })
-              }
-              aria-label={`Answer for: ${q.question}`}
-            />
-            <button
-              onClick={() => handleSubmit(q.question_id)}
-              disabled={
-                loadingSubmit !== null || !answers[q.question_id]?.trim()
-              }
-              className="w-full btn btn-primary btn-sm"
-            >
-              {loadingSubmit === q.question_id ? (
-                <Loader size="sm" inline />
-              ) : (
-                <Brain className="w-3.5 h-3.5" />
-              )}
-              Teach AI
-            </button>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-};
-
-
-
-================================================
-FILE: Self_Learning_Models-main/frontend/src/components/Loader.tsx
+FILE: frontend/src/components/Loader.tsx
 ================================================
 import React from "react";
 import { Loader2 } from "lucide-react";
@@ -9693,7 +7980,7 @@ export default Loader;
 
 
 ================================================
-FILE: Self_Learning_Models-main/frontend/src/components/Login.tsx
+FILE: frontend/src/components/Login.tsx
 ================================================
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -9914,7 +8201,7 @@ export default Login;
 
 
 ================================================
-FILE: Self_Learning_Models-main/frontend/src/components/TranscriptIngest.tsx
+FILE: frontend/src/components/TranscriptIngest.tsx
 ================================================
 import React, { useState, useMemo, useEffect } from 'react';
 import { useClient } from '../contexts/ClientContext';
@@ -10411,7 +8698,7 @@ AI: We have several plans starting from $29/month...`}
 
 
 ================================================
-FILE: Self_Learning_Models-main/frontend/src/contexts/ClientContext.tsx
+FILE: frontend/src/contexts/ClientContext.tsx
 ================================================
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 import type { ReactNode } from "react";
